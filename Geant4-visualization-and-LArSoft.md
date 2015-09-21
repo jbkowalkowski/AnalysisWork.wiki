@@ -20,13 +20,46 @@ It was easy to obtain a reconstructed data file and run the art "product dumper"
 
 # Geometry extraction
 
-I attempted to activate the HepRepXML visualization driver and write out the volume descriptions.  The larsim G4 macros file is located at `larsim/v04_09_03/G4/LArG4.mac`.  It is straightforward to override the default macro file using the FCL file using `physics.producers.largeant.GeantCommandFile: "jbkLArG4.mac"`. The commands that are needed to write out the geometry description are listed below.
+I attempted to activate the HepRepXML visualization driver and write out the volume descriptions.  The larsim G4 macros file is located at `larsim/v04_09_03/G4/LArG4.mac`.  It is straightforward to override the default macro file using the FCL file using `physics.producers.largeant.GeantCommandFile: "jbkLArG4.mac"`. The commands that are needed to write out the geometry description are listed below.  Keep in mind that LArSoft / LArIAT uses parallel worlds in Geant4.
 
     /vis/open HepRepXML
     /vis/heprep/appendGeometry false
+    /vis/drawVolume worlds
     /vis/viewer/flush
 
-Adding Geant4 visualization commands to the macro file in LArSoft has no effect.  The comments in the macro file indicate that this might be the case, but point toward a solution that does not exist (checking LArG4.XML configuration).  Larsim does not initialize the Geant4 visualization system.  After some investigation, I found that Geant4 initialization is driven by `LArG4_module.cc` (an _art_ module).  This module uses functions within _nutools_ `G4Helper.cxx` to aid in Geant4 initialization and event loop management.  
+Adding Geant4 visualization commands to the macro file in LArSoft has no effect.  The comments in the macro file indicate that this might be the case, but point toward a solution that does not exist (checking LArG4.XML configuration).  Larsim does not initialize the Geant4 visualization system.  After some investigation, I found that Geant4 initialization is driven by `LArG4_module.cc` (an _art_ module).  This module uses functions within _nutools_ `G4Helper.cxx` to aid in Geant4 initialization and event loop management.  This aid included the calls to process the G4 macro files.
 
-I naively tried to activate the visualization within the LArG4 module using `G4VisExecutive` after the sequence of calls to G4Helper.  No positioning of the `G4VisExecutive` within `LArG4` would permit the correct initialization of the visualization systems. 
+I naively tried to activate the visualization within the LArG4 module using `G4VisExecutive` after the sequence of calls to G4Helper.  No positioning of the `G4VisExecutive` within `LArG4` would permit the correct initialization of the visualization systems. Placing it late in the sequence of calls to `G4Helper` yields "No such visualization system" messages because the `G4VisExecutive` is not configured before the macro file is processed.  Calls late in the sequence yield "illegal state" messages because not enough of the geometry and G4 initialization is in place for visualization drivers to work when the macro file is processed.
 
+The temporary solution was achieved by modifying _nutools_ to change the initialization order of G4.  Understand that I was not able to build _nutools_ under MRB.  I was able to build it with no problem in a stand-alone sandbox using the instructions available on the _nutools_ redmine project wiki.  This was inconvenient given that I had to do a local product install and have that local install picked up by the LArSim and LARiAT development area builds. The process of building multiple products like this did work.  The trick I did to make this work was to move the macro file processing and `G4VisExecutive` late in in the initilization sequence.
+
+    void G4Helper::SetUserAction() {
+    ... [lots of code] ...
+    // [original code at the end of the function]
+    /// Tell Geant4 to initialize the run manager.  We're ready to
+    /// simulate events in the detector.
+    fRunManager->Initialize();
+
+    // [my newly added / moved code]
+    // vm_ is a static variable at the top of the file !!
+    if(!vm_) vm_ = new G4VisExecutive();
+    vm_->Initialize();
+
+    // [this code was from early in the initialization sequence to here]
+    // Tell the manager to execute the contents of the Geant4 macro
+    // file.
+    if ( ! fG4MacroPath.empty() ) {
+      G4String command = "/control/execute " + G4String(fG4MacroPath);
+      fUIManager->ApplyCommand(command);
+    }
+
+    // [back to original code]
+    return;
+  }
+
+Here is part of the original sequence from `G4Helper`.
+
+
+
+# /vis/drawVolume LArVoxelReadoutGeometry
+# /vis/drawVolume volTPC_PV
