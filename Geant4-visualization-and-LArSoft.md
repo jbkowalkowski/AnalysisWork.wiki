@@ -12,7 +12,17 @@
 
 **Plan.** Since LArIAT is a TPC that is currently acquiring data that uses the LArSoft toolkit, they seem like an ideal candidate for this demonstration.  They have 3D reconstruction data products available.  There are two parts to this problem: geometry and data extraction.  The TPC geometry can be extracted using the Geant4 "HepRepXML" driver. The data can be extracted from art / LArSoft into CSV tuple files that can be used directly by Paraview.  This includes SpacePoints (only 3D position information), Tracks (include 3D points on the track and energies), Hits (include timing and channel information), and raw::Digit (waveforms). 
 
+Setting up the LArIAT software environment was fairly straightforward following the instructions available on their web site.
+
 # Data extraction
 
+It was easy to obtain a reconstructed data file and run the art "product dumper" on it.  Each file currently contains one event, or spill.  I was interested in data products from three different algorithms, labeled as _pmtrack_, _cctrack_, and _costrack_.  I added a new analyzer into my LArIAT development sandbox capable of doing the data extraction.  The Track collections and Spacepoint collections are available as first-class products in the event.  The Hits can be located using the Track collections and the available _art_ Assns objects (association objects).  The code for the analyzer is available in this repository as `ParaviewExtract_module.cc`.  The module produces one CSV data file per data product (Tracks, Spacepoints, Points-on-track, Hits, and Digits).
+
 # Geometry extraction
+
+I attempted to activate the HepRepXML visualization driver and write out the volume descriptions.  The larsim G4 macros file is located at `larsim/v04_09_03/G4/LArG4.mac`.  It is straightforward to override the default macro file using the FCL file using `physics.producers.largeant.GeantCommandFile: "jbkLArG4.mac"`.
+
+Adding Geant4 visualization commands to the macro file in LArSoft has no effect.  The comments in the macro file indicate that this might be the case, but point toward a solution that does not exist (checking LArG4.XML configuration).  Larsim does not initialize the Geant4 visualization system.  After some investigation, I found that Geant4 initialization is driven by `LArG4_module.cc` (an _art_ module).  This module uses functions within _nutools_ `G4Helper.cxx` to aid in Geant4 initialization and event loop management.  
+
+I naively tried to activate the visualization within the LArG4 module using `G4VisExecutive` after the sequence of calls to G4Helper.  No positioning of the `G4VisExecutive` within `LArG4` would permit the correct initialization of the visualization systems. 
 
