@@ -107,7 +107,7 @@ The read-out geometry creates a grid of 3um volumes (Voxels in LArSoft terms).  
     services.user.LArVoxelCalculator.VoxelSizeY:       10   #    0.03
     services.user.LArVoxelCalculator.VoxelSizeZ:       10   #    0.03
 
-I talked with the simulation group about this grid spacing since there is, at the time I'
+I talked with the SCD simulation group about this grid spacing since there is, at the time of this write-up, an ongoing profiling task of looking at the LArSoft G4 configuration.
 
 # Conclusion
 
