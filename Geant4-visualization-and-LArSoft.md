@@ -20,7 +20,11 @@ It was easy to obtain a reconstructed data file and run the art "product dumper"
 
 # Geometry extraction
 
-I attempted to activate the HepRepXML visualization driver and write out the volume descriptions.  The larsim G4 macros file is located at `larsim/v04_09_03/G4/LArG4.mac`.  It is straightforward to override the default macro file using the FCL file using `physics.producers.largeant.GeantCommandFile: "jbkLArG4.mac"`.
+I attempted to activate the HepRepXML visualization driver and write out the volume descriptions.  The larsim G4 macros file is located at `larsim/v04_09_03/G4/LArG4.mac`.  It is straightforward to override the default macro file using the FCL file using `physics.producers.largeant.GeantCommandFile: "jbkLArG4.mac"`. The commands that are needed to write out the geometry description are listed below.
+
+    /vis/open HepRepXML
+    /vis/heprep/appendGeometry false
+    /vis/viewer/flush
 
 Adding Geant4 visualization commands to the macro file in LArSoft has no effect.  The comments in the macro file indicate that this might be the case, but point toward a solution that does not exist (checking LArG4.XML configuration).  Larsim does not initialize the Geant4 visualization system.  After some investigation, I found that Geant4 initialization is driven by `LArG4_module.cc` (an _art_ module).  This module uses functions within _nutools_ `G4Helper.cxx` to aid in Geant4 initialization and event loop management.  
 
