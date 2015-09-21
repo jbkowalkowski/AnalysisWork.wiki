@@ -90,5 +90,14 @@ Part of the problem is that there is no valid place that visualization can be in
 
 ## Volume drawing trouble
 
-    /vis/drawVolume LArVoxelReadoutGeometry
-    /vis/drawVolume volTPC_PV
+With the revised _nutools_ initialization sequence, the visualization commands started functioning. The `drawVolume worlds` command that is required for drawing parallel world volumes failed.  It crashed the program.  After much investigation, I found that the parallel readout geometry worked just fine, but the main detector geometry did not.  After additional work, I was able to find several volumes that caused crashes with the program. Here are the commands that actually worked.
+
+    /vis/drawVolume LArVoxelReadoutGeometry # one of the three parallel worlds (full)
+    /vis/drawVolume volTPC_PV # a piece of the detector parallel world
+
+Here are a list of volumes that directly cause the visualization drivers to crash the program.
+
+* volOuterSteelTube_PV - "volOuterSteelTube_PV":0 / "volOuterSteelTube" / "OuterSteelTube"(G4UnionSolid)
+* volInnerSteelTube_PV - "volInnerSteelTube_PV":0 / "volInnerSteelTube" / "InnerSteelTube"(G4UnionSolid)
+* volArgonTubeMinusTPC_PV - "volArgonTubeMinusTPC_PV":0 / "volArgonTubeMinusTPC" / "ArgonTubeMinusTPC"(G4SubtractionSolid)
+
