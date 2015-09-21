@@ -20,6 +20,15 @@ It was easy to obtain a reconstructed data file and run the art "product dumper"
 
 # Geometry extraction
 
+Here are the product versions I was using
+
+* nutools           v1_14_02        -f Linux64bit+2.6-2.12  -q e7:prof
+* larsoft           v04_23_00       -f Linux64bit+2.6-2.12  -q e7:prof
+* larsim            v04_10_00       -f Linux64bit+2.6-2.12  -q e7:prof
+* lariatsoft v01_09_00 -q e7:prof
+
+## Geant4 visualization and macro file updates
+
 I attempted to activate the HepRepXML visualization driver and write out the volume descriptions.  The larsim G4 macros file is located at `larsim/v04_09_03/G4/LArG4.mac`.  It is straightforward to override the default macro file using the FCL file using `physics.producers.largeant.GeantCommandFile: "jbkLArG4.mac"`. The commands that are needed to write out the geometry description are listed below.  Keep in mind that LArSoft / LArIAT uses parallel worlds in Geant4.
 
     /vis/open HepRepXML
@@ -46,8 +55,7 @@ The temporary solution was achieved by modifying _nutools_ to change the initial
     vm_->Initialize();
 
     // [this code was from early in the initialization sequence to here]
-    // Tell the manager to execute the contents of the Geant4 macro
-    // file.
+    // Tell the manager to execute the contents of the Geant4 macro file.
     if ( ! fG4MacroPath.empty() ) {
       G4String command = "/control/execute " + G4String(fG4MacroPath);
       fUIManager->ApplyCommand(command);
@@ -55,11 +63,32 @@ The temporary solution was achieved by modifying _nutools_ to change the initial
 
     // [back to original code]
     return;
-  }
+    }
 
-Here is part of the original sequence from `G4Helper`.
+The initialization sequence that allows visualization to work was derived from artG4 (Hans Wenzel's code).  The general flow of initialization should be:
 
+* construct detector
+* initialize physics
+* run manager initialization
+* initialize visualization
+* apply macro file commands
 
+Here is part of the original sequence from `G4Helper`.  Note that the macro file commands are applied before initialization of the run manager.
 
-# /vis/drawVolume LArVoxelReadoutGeometry
-# /vis/drawVolume volTPC_PV
+    // Tell the manager to execute the contents of the Geant4 macro file.
+    if ( ! fG4MacroPath.empty() ) {
+      G4String command = "/control/execute " + G4String(fG4MacroPath);
+      fUIManager->ApplyCommand(command);
+    }
+ 
+    /// Tell Geant4 to initialize the run manager.  We're ready to
+    /// simulate events in the detector.
+    fRunManager->Initialize();
+    return;
+
+Part of the problem is that there is no valid place that visualization can be initialized in the larsoft larsim `LArG4` module.  This module uses `G4Helper` member functions. The application of the macro file and run manager initialization is implicit the these calls.  It happens within `SetUserAction`.  The initialization sequence and between _LArSoft_ and _nutools_ ought to be reviewed.
+
+## Volume drawing trouble
+
+    /vis/drawVolume LArVoxelReadoutGeometry
+    /vis/drawVolume volTPC_PV
