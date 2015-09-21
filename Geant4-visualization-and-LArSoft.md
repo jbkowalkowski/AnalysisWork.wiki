@@ -101,3 +101,24 @@ Here are a list of volumes that directly cause the visualization drivers to cras
 * volInnerSteelTube_PV - "volInnerSteelTube_PV":0 / "volInnerSteelTube" / "InnerSteelTube"(G4UnionSolid)
 * volArgonTubeMinusTPC_PV - "volArgonTubeMinusTPC_PV":0 / "volArgonTubeMinusTPC" / "ArgonTubeMinusTPC"(G4SubtractionSolid)
 
+The read-out geometry creates a grid of 3um volumes (Voxels in LArSoft terms).  With this spacing the LArIAT TPC volume, the drawVolume command was taking greater than 2 hours to generate the HepRepXML detector description file (it mainly crashed after this duration of time).  I was able to module the spacing to be 10cm to bring the geometry dump time down to a few seconds.  Here is the FCL fragment that does this modification.
+
+    services.user.LArVoxelCalculator.VoxelSizeX:       10   #    0.03
+    services.user.LArVoxelCalculator.VoxelSizeY:       10   #    0.03
+    services.user.LArVoxelCalculator.VoxelSizeZ:       10   #    0.03
+
+I talked with the simulation group about this grid spacing since there is, at the time I'
+
+# Conclusion
+
+After the above corrections were applied, we were able to successfully render the TPC detector geometry and the read-out geometry using Paraview.  We were able to overlay all the tracks on top of that geometry.
+
+Development on the GPVMs is slow (the number of cores and organization of the disk space contributes to this).  Combining new version of _nutools_ into the product is not as smooth as it could be.  
+
+There are volumes in the LArIAT detector geometry that cause G4 visualization drivers to crash.  These volumes are unions and subtractions of other volumes.  This might mean that the volumes are overlapped or have other issues.  The simulation group recommended turning on the volume overlap tools to check them.
+
+The read-out geometry "voxel" sizes are small compared to the wire spaces and the G4 stepping parameter look like they are not tuned.  The simulation group is looking into the read-out volume sizes and stepping parameters to see if improvements can be suggested.  This effort has provided good feedback to the current LArSoft / LARiAT / G4 simulation profiling effort.
+
+The interplay between _nutools_ and _larsoft_ needs to be reviewed, along with the entire initialization sequence.  The visualization drivers ought to be initialized within one of these packages.  The best situation would be to merge the G4 event loop management work of artG4 and g-2 into larsoft and nutools to have one coherent structure for managing G4 in the context of a framework.
+
+At the time of this writing, we already demonstrated the 3D geometry and track display to Brian Rebel from LArIAT, along with Rob Kutschke from mu2e. Both were encouraged by the results.  Rob asked for a demonstration at the next mu2e meeting.  
