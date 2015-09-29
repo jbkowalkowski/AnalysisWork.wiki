@@ -3,5 +3,5 @@ I was able to take the waveforms from the LArIAT induction (u) and collection (v
 
 !https://github.com/jbkowalkowski/AnalysisWork/blob/master/lariat/test.png
 
-
+![](https://github.com/jbkowalkowski/AnalysisWork/blob/master/lariat/test.png)
 
