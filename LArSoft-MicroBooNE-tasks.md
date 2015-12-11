@@ -1,4 +1,12 @@
-# Prototype workflow
+# overall visualization goals
+
+The overall goal is to demonstrate the displaying of three things:
+
+* rawdigits
+* crude 3D estimate of physics signal using rawdigit information
+* reconstruction objects: tracks (points on the trajectory)
+
+# Current prototype visualization workflow
 
 This is existing code in this repository that demonstrates the display of raw digits. This code includes
 
@@ -7,18 +15,26 @@ This is existing code in this repository that demonstrates the display of raw di
 * a few FHiCL files to run the module 
 * a simple utility for building all the code
 
+The workflow is currently this:
+
+* find an art/larsoft output file (must be output of swizzler or reco workflow)
+* run 'lar' with the FHiCL configuration to run the extractor module.  This will produce one CSV file per larsoft data product that is extracted from the event.
+* run the ConvertWaveform2 utility on the "raw digi" CSV file to convert it to VTK point cloud objects.  This will produce three files, one per U, V, and Y planes.
+* transfer the VTK "vtp" files to your laptop where ParaView is installed.  ParaView can directly open these vtp files and manipulate them.
+
 This code has been demonstrated to build and work directly out of this repository. 
 I have the VTK package installed on the uboonegpvm machines in my area.  We need UPS packages for VTK and ParaView Catalyst to simplify this.
 
-I will be adding instruction for cloning, setting up, building, and running the code in this repository.
-
-The goal is to demonstrate the displaying of three things:
-
-* rawdigits
-* crude 3D estimate of physics signal using rawdigit information
-* reconstruction objects: tracks (points on the trajectory)
+I will be adding instructions for cloning, setting up, building, and running the code in this repository.
 
 # Detailed tasks
+
+## initial
+
+Understand the current workflow by building the code, running the utilities, and visualizing an event with ParaView. 
+
+* Understand what the extractor module does (it is fairly simple) and how to configure it. 
+* Understand the process of converting the physics information to VTK objects to visualize and the choices made here.
 
 Needs to be completed.
 
