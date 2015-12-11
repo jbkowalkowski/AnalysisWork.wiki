@@ -54,7 +54,10 @@ The merge step can happen in several steps.  The VTK package should be made avai
 
 ### Catalyst details
 
+The Catalyst package will need to be made available on scisoft and UPS before these tasks begin.
+This area needs to be filled out.
+
 ## Further tasks
 
-managing state files from Paraiew.
-Making a default installation that sets of minimal menus and workflow tools.
+* Making a default installation that sets of minimal menus and workflow tools.
+* Provide example state files from ParaView and a way to work with them.
