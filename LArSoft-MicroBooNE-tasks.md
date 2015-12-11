@@ -2,8 +2,9 @@
 
 The overall goal is to demonstrate the displaying of three things:
 
-* rawdigits
-* crude 3D estimate of physics signal using rawdigit information
+* rawdigits as they are with noise and everything
+* rawdigits with signal reshaping (processing the bipolar signal), pedestal subtraction, and dead/live channel tagging or removal
+* crude 3D estimate of physics signal using rawdigit information.  This requires the previous rawdigit processing step because the noise needs to be removed.
 * reconstruction objects: tracks (points on the trajectory)
 
 # Current prototype visualization workflow
@@ -31,10 +32,15 @@ I will be adding instructions for cloning, setting up, building, and running the
 
 ## initial
 
-Understand the current workflow by building the code, running the utilities, and visualizing an event with ParaView. 
+Exercise and understand the current workflow by building the code, running the utilities, and visualizing an event with ParaView. 
 
 * Understand what the extractor module does (it is fairly simple) and how to configure it. 
 * Understand the process of converting the physics information to VTK objects to visualize and the choices made here.
+* Understand how to install and open the vtp files in ParaView and do simple manipulations.
+
+## next step
+
+
 
 Needs to be completed.
 
