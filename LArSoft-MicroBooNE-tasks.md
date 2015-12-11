@@ -41,9 +41,11 @@ Exercise and understand the current workflow by building the code, running the u
 
 ## next steps
 
-* Replace the crude median calculation in the module with service calls. 
-* Merge the VTK conversion utility code for raw digits into the module and get rid of the intermediate CSV files. 
-* Utilize Catalyst to transfer VTK object directly to Paraview
+1. Replace the crude median calculation in the module with service calls. 
+2. Merge the VTK conversion utility code for raw digits into the module and get rid of the intermediate CSV files. 
+3. Utilize Catalyst to transfer VTK object directly to Paraview
+
+Completion of steps 1-2 represent a milestone.  The VTK object files can be placed in mass storage to be generally accessible by many people (on an experiment). 
 
 ### merge details
 
@@ -58,11 +60,13 @@ The merge step can happen in several steps.  The VTK package should be made avai
 The Catalyst package will need to be made available on scisoft and UPS before these tasks begin.
 This area needs to be filled out.
 
-## Further tasks
+## Usability tasks
+
+These tasks can be done in parallel with other groups. 
 
 * Making a default installation that sets of minimal menus and workflow tools.
 * Provide example state files from ParaView and a way to work with them.
 
-## tasks that can be done in parallel
+## Geometry tasks
 
-Geant4 visualization needs to be activated in LArSoft to make the progress of transferring geometry information from an experiment into ParaView straightforward.  Adam Lyon has a procedure defined for doing this and a set of utilities.  The work that needs to be done is specified in other [pages](Geant4-visualization-and-LArSoft) within this wiki (see the sections on troubles that were encountered).
+These tasks can be done in parallel with other groups. Geant4 visualization needs to be activated in LArSoft to make the progress of transferring geometry information from an experiment into ParaView straightforward.  Adam Lyon has a procedure defined for doing this and a set of utilities.  The work that needs to be done is specified in other [pages](Geant4-visualization-and-LArSoft) within this wiki (see the sections on troubles that were encountered).
