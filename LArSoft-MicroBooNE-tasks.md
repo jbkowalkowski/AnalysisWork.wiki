@@ -42,6 +42,19 @@ Exercise and understand the current workflow by building the code, running the u
 
 * Replace the crude median calculation in the module with service calls. 
 * Merge the VTK conversion utility code for raw digits into the module and get rid of the intermediate CSV files. 
+* Utilize Catalyst to transfer VTK object directly to Paraview
 
-Needs to be completed.
+### merge details
 
+The merge step can happen in several steps.  The VTK package should be made available in scisoft and UPS before this is completed to simplify integration and operations.  For any of these activities, the only points that should be output are ones that have non-zero cell values (cell being the sample on the wire)
+
+* do the raw digit objects as they are now, using point clouds.
+* add attributes for corrected signals with noise removed.  This will likely be a different dataset because the number of points will be greatly reduced.
+* add 3D track, hit, and points on trajectories objects. (this will be more precisely specified when we hit this item)
+
+### Catalyst details
+
+## Further tasks
+
+managing state files from Paraiew.
+Making a default installation that sets of minimal menus and workflow tools.
