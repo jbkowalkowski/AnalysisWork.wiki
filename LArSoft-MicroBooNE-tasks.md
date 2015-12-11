@@ -1,5 +1,6 @@
 # overall visualization goals
 
+The [notes](uBooNE-visualization-goal-notes) from our early meeting with MicroBooNE.
 The overall goal is to demonstrate the displaying of three things:
 
 * rawdigits as they are with noise and everything
@@ -64,4 +65,4 @@ This area needs to be filled out.
 
 ## tasks that can be done in parallel
 
-Geant4 visualization needs to be activated in LArSoft to make the progress of transferring geometry information from an experiment into ParaView straightforward.  Adam Lyon has a procedure defined for doing this and a set of utilities.  The work that needs to be done is specified in other pages within this wiki.
+Geant4 visualization needs to be activated in LArSoft to make the progress of transferring geometry information from an experiment into ParaView straightforward.  Adam Lyon has a procedure defined for doing this and a set of utilities.  The work that needs to be done is specified in other [pages](LArIAT-3D-waveform-data) within this wiki (see the sections on troubles that were encountered).
