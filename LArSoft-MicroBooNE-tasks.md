@@ -61,3 +61,7 @@ This area needs to be filled out.
 
 * Making a default installation that sets of minimal menus and workflow tools.
 * Provide example state files from ParaView and a way to work with them.
+
+## tasks that can be done in parallel
+
+Geant4 visualization needs to be activated in LArSoft to make the progress of transferring geometry information from an experiment into ParaView straightforward.  Adam Lyon has a procedure defined for doing this and a set of utilities.  The work that needs to be done is specified in other pages within this wiki.
