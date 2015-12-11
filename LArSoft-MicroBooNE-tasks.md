@@ -38,9 +38,10 @@ Exercise and understand the current workflow by building the code, running the u
 * Understand the process of converting the physics information to VTK objects to visualize and the choices made here.
 * Understand how to install and open the vtp files in ParaView and do simple manipulations.
 
-## next step
+## next steps
 
-
+* Replace the crude median calculation in the module with service calls. 
+* Merge the VTK conversion utility code for raw digits into the module and get rid of the intermediate CSV files. 
 
 Needs to be completed.
 
