@@ -65,4 +65,4 @@ This area needs to be filled out.
 
 ## tasks that can be done in parallel
 
-Geant4 visualization needs to be activated in LArSoft to make the progress of transferring geometry information from an experiment into ParaView straightforward.  Adam Lyon has a procedure defined for doing this and a set of utilities.  The work that needs to be done is specified in other [pages](LArIAT-3D-waveform-data) within this wiki (see the sections on troubles that were encountered).
+Geant4 visualization needs to be activated in LArSoft to make the progress of transferring geometry information from an experiment into ParaView straightforward.  Adam Lyon has a procedure defined for doing this and a set of utilities.  The work that needs to be done is specified in other [pages](Geant4-visualization-and-LArSoft) within this wiki (see the sections on troubles that were encountered).
